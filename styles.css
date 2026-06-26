@@ -1,0 +1,105 @@
+/* --- Base Styles & Accessibility Fixes --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f4;
+    color: #2c3e2e; /* High contrast dark text color */
+    padding: 20px;
+}
+
+/* --- Responsive Layout Container --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #1e4620; /* Deep green for branding */
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* --- Responsive Video Container (Maintains 16:9 Aspect Ratio) --- */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* --- Description Text --- */
+.video-description {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+/* --- Accessible & Stylized Button --- */
+#video-toggle-btn {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #2e7d32;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#video-toggle-btn:hover, 
+#video-toggle-btn:focus {
+    background-color: #1b5e20;
+    outline: 3px solid #81c784; /* Enhanced keyboard focus indicator */
+    outline-offset: 2px;
+}
+
+/* --- Media Queries for Smaller Screen Viewports (Responsive Design) --- */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .video-description {
+        font-size: 1rem;
+    }
+    
+    #video-toggle-btn {
+        width: 100%; /* Spans full width on small screens for easier touch targeting */
+    }
+}
